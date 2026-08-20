@@ -61,14 +61,15 @@ app.use('/api/*', (req, res) => {
   res.status(404).json({ error: `API route ${req.originalUrl} not found` });
 });
 
-// Start Server
-const server = app.listen(PORT, async () => {
+// Start Server (listening on 0.0.0.0 for external network access)
+const HOST = process.env.HOST || '0.0.0.0';
+const server = app.listen(PORT, HOST, async () => {
   console.log(`====================================================`);
-  console.log(`🚀 Express Backend Server running at http://localhost:${PORT}`);
-  console.log(`📱 Product API:  http://localhost:${PORT}/api/products`);
-  console.log(`📦 Order API:    http://localhost:${PORT}/api/orders`);
-  console.log(`👤 User/Auth:    http://localhost:${PORT}/api/users`);
-  console.log(`❤️ Health Check: http://localhost:${PORT}/api/health`);
+  console.log(`🚀 Express Backend Server running on http://${HOST}:${PORT}`);
+  console.log(`📱 Product API:  http://${HOST}:${PORT}/api/products`);
+  console.log(`📦 Order API:    http://${HOST}:${PORT}/api/orders`);
+  console.log(`👤 User/Auth:    http://${HOST}:${PORT}/api/users`);
+  console.log(`❤️ Health Check: http://${HOST}:${PORT}/api/health`);
   console.log(`====================================================`);
   await connectToDatabase();
 });
